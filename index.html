@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Calories" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <title>Calories</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ============== HOME SCREEN ============== -->
+    <section id="home" class="screen active">
+      <header class="top-bar">
+        <button class="icon-btn text-btn" id="convert-btn">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 16V4M7 4L3 8M7 4l4 4"/>
+            <path d="M17 8v12M17 20l-4-4M17 20l4-4"/>
+          </svg>
+          <span>kJ → cal</span>
+        </button>
+
+        <div class="day-nav">
+          <button class="day-arrow" id="prev-day" aria-label="Previous day">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span id="day-label">Today</span>
+          <button class="day-arrow" id="next-day" aria-label="Next day">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <button class="icon-btn" id="history-btn" aria-label="History">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Big total display -->
+      <div class="total-display">
+        <p class="total-label">Total today</p>
+        <p class="total-number"><span id="total-cal">0</span></p>
+        <p class="total-unit">calories</p>
+        <p class="total-kj"><span id="total-kj">0</span> kJ</p>
+      </div>
+
+      <!-- Quick add form -->
+      <form class="add-form" id="add-form" autocomplete="off">
+        <div class="add-row">
+          <input
+            type="text"
+            id="entry-name"
+            placeholder="What did you eat?"
+            class="entry-name-input"
+            maxlength="60"
+          />
+        </div>
+        <div class="add-row">
+          <div class="amount-input-wrap">
+            <input
+              type="text"
+              id="entry-amount"
+              placeholder="0"
+              inputmode="decimal"
+              class="amount-input"
+            />
+            <div class="unit-toggle" id="unit-toggle">
+              <button type="button" class="unit-option active" data-unit="cal">cal</button>
+              <button type="button" class="unit-option" data-unit="kj">kJ</button>
+            </div>
+          </div>
+          <button type="submit" class="add-btn" id="add-btn">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+        </div>
+      </form>
+
+      <!-- Entry list -->
+      <div class="entries-section">
+        <p class="section-label" id="entries-label">Entries</p>
+        <div id="entries-list"></div>
+      </div>
+    </section>
+
+    <!-- ============== HISTORY SCREEN ============== -->
+    <section id="history" class="screen">
+      <header class="nav-bar">
+        <button class="back-btn" data-back>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>Back</span>
+        </button>
+        <h2 class="nav-title">History</h2>
+        <div class="nav-spacer"></div>
+      </header>
+      <div id="history-content"></div>
+    </section>
+
+    <!-- ============== CONVERTER MODAL ============== -->
+    <div id="converter-modal" class="modal-overlay">
+      <div class="modal">
+        <div class="modal-header">
+          <h2>kJ ↔ Calorie Converter</h2>
+          <button class="modal-close" id="convert-close" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="convert-row">
+          <input
+            type="text"
+            inputmode="decimal"
+            id="convert-kj"
+            class="convert-input"
+            placeholder="0"
+          />
+          <span class="convert-unit">kJ</span>
+        </div>
+
+        <div class="convert-arrows">⇅</div>
+
+        <div class="convert-row">
+          <input
+            type="text"
+            inputmode="decimal"
+            id="convert-cal"
+            class="convert-input"
+            placeholder="0"
+          />
+          <span class="convert-unit">cal</span>
+        </div>
+
+        <p class="convert-note">1 calorie = 4.184 kJ</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
